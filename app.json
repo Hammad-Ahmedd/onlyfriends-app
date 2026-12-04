@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "OnlyFriends",
+    "slug": "onlyfriends",
+    "version": "1.1.1",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.hammadahmed.onlyfriends"
+    },
+    "android": {
+      "package": "com.hammadahmed.onlyfriends",
+      "versionCode": 3,
+      "adaptiveIcon": {
+        "backgroundColor": "#8ACFF0",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "OnlyFriends uses your location to show people nearby."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "OnlyFriends needs your photos to set a profile picture."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#F3F6FA"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "3e2e647a-fc1a-430c-a7a2-ea6ee0ea63c8"
+      }
+    }
+  }
+}
