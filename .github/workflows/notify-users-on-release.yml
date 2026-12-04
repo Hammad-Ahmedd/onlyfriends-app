@@ -27,8 +27,8 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install nodemailer
-        run: npm install --no-save nodemailer
+      - name: Install mailer & Supabase SDK
+        run: npm install --no-save nodemailer @supabase/supabase-js
 
       - name: Send Water-Glass update emails
         env:

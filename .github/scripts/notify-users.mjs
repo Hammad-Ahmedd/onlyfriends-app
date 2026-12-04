@@ -2,6 +2,7 @@
 // to all confirmed Supabase Auth users (or a single TEST_EMAIL when testing).
 // Never logs user email addresses so GitHub Actions logs stay privacy-safe.
 import nodemailer from 'nodemailer';
+import { createClient } from '@supabase/supabase-js';
 
 const {
   SUPABASE_URL,
@@ -105,22 +106,24 @@ function buildHtml(version, highlights) {
 }
 
 async function fetchConfirmedEmails() {
-  const baseUrl = SUPABASE_URL.replace(/\/+$/, '');
+  const key = SUPABASE_SERVICE_ROLE_KEY.trim();
+  if (key.startsWith('sb_publishable_')) {
+    throw new Error('SUPABASE_SERVICE_ROLE_KEY is set to the publishable key. Replace it with your Secret key (sb_secret_...) or legacy service_role JWT.');
+  }
+
+  const supabase = createClient(SUPABASE_URL.trim(), key, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+
   const emails = new Set();
   let page = 1;
 
   while (true) {
-    const res = await fetch(`${baseUrl}/auth/v1/admin/users?page=${page}&per_page=1000`, {
-      headers: {
-        Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
-        apikey: SUPABASE_SERVICE_ROLE_KEY,
-      },
-    });
-    if (!res.ok) {
-      throw new Error(`Supabase Admin API error: HTTP ${res.status}`);
+    const { data, error } = await supabase.auth.admin.listUsers({ page, perPage: 1000 });
+    if (error) {
+      throw new Error(`Supabase Admin API error (${error.status || 'unknown'}): ${error.message}`);
     }
-    const data = await res.json();
-    const users = Array.isArray(data) ? data : data.users || [];
+    const users = data?.users || [];
     for (const u of users) {
       if (u.email && u.email_confirmed_at) {
         emails.add(u.email.trim().toLowerCase());
